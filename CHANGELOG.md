@@ -4,6 +4,33 @@ Changes of `tavrn-crypto` (crates.io) and `@tavrn/crypto` (npm, the same code co
 first. Both carry the same version; the tags of this repository are `vX.Y.Z`. The protocol behind the formats is
 versioned separately in [tavrn-protocol](https://github.com/just-tavrn/tavrn-protocol/blob/main/CHANGELOG.md).
 
+## Unreleased
+
+Dependency updates with upstream security fixes. No API or format changes; the protocol test vectors pass natively
+and in WebAssembly.
+
+### Security
+
+- curve25519-dalek 5.1.0 (from 5.0.0): scalar multiplication on the AVX-512 backend could give wrong results for an
+  attacker-chosen point ([RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620)). Tavrn's builds
+  never selected that backend: 5.x selects it only when compiled with `avx512ifma`/`avx512vl` target features (or
+  `--cfg curve25519_dalek_backend="avx512"`), which no Tavrn build sets, and 5.x comes in only through x25519-dalek 3
+  (X-Wing), whose x-only X25519 the advisory names as unaffected. curve25519-dalek 4.1.3 (Ed25519, X25519 and
+  `crypto_box` through ed25519-dalek 2, x25519-dalek 2 and crypto_box 0.9) has no fixed 4.x release; it compiles its
+  AVX-512 code only on a nightly compiler, and the WebAssembly package never contains it.
+- serde_json 1.0.157 (from 1.0.154): RawValue nesting-depth bypass and two other deserializer bugs
+  ([RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649),
+  [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650),
+  [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659)).
+- Development only: vite 7.3.8 (from 7.3.6, via vitest) for its dev-server advisories; vite is not part of the
+  published package.
+
+### Changed
+
+- Dependency updates: sha2 0.11.3, zeroize 1.9.2, serde 1.0.230 and pin-project-lite 0.2.19 (the previous versions
+  were yanked); the package's development dependencies vitest 5.1.2, @types/node 26.6.11 and vite 7.3.8 (now a
+  direct development dependency, to keep the patched 7.x line).
+
 ## 0.1.2
 
 The first npm release after 0.1.0: **0.1.1 exists only on crates.io** (its npm publication failed), so `@tavrn/crypto`
