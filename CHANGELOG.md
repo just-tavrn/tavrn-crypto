@@ -22,6 +22,10 @@ and in WebAssembly.
   ([RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649),
   [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650),
   [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659)).
+- Known and temporarily excepted until 2027-02-28 (owner decision 2026-12-10): RUSTSEC-2026-0620 for curve25519-dalek 4.1.3 (reasons above), and
+  [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387) for crypto-bigint 0.5.5, extended from
+  2026-12-26 ([#24](https://github.com/just-tavrn/tavrn-crypto/issues/24)). Both come in through the OpenMLS 0.9
+  crypto provider (and crypto_box 0.9); OpenMLS 0.10, which drops them, is still a release candidate.
 - Development only: vite 7.3.8 (from 7.3.6, via vitest) for its dev-server advisories; vite is not part of the
   published package.
 
